@@ -1,0 +1,11 @@
+{
+  "name": "mcp-builder",
+  "version": "0.1.0",
+  "description": "How to build an MCP server in TypeScript: zero dependencies, honest reading of sites and APIs, tests, strict lint, npm release.",
+  "homepage": "https://github.com/lietuva-mcp/skills",
+  "license": "MIT",
+  "author": {
+    "name": "lietuva-mcp",
+    "url": "https://github.com/lietuva-mcp"
+  }
+}

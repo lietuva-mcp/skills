@@ -1,0 +1,15 @@
+{
+  "name": "lietuva-mcp",
+  "description": "Skills for building MCP servers.",
+  "owner": {
+    "name": "lietuva-mcp",
+    "url": "https://github.com/lietuva-mcp"
+  },
+  "plugins": [
+    {
+      "name": "mcp-builder",
+      "source": "./plugins/mcp-builder",
+      "description": "How to build an MCP server in TypeScript: zero dependencies, honest reading of sites and APIs, tests, strict lint, npm release."
+    }
+  ]
+}
