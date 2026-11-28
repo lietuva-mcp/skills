@@ -63,11 +63,19 @@ pacing and identity tests reach the reader through `example_search` with magic q
 
 - Read-only unless the person asked for writes. Descriptions say precisely what the tool answers and what it does
   not.
-- Field names in English snake_case; values in the source's own words.
+- An answer is Markdown text, never JSON: a model reads it, and Markdown costs fewer tokens and reads as it is.
+  1. A `##` heading naming what was asked: `## Telia Lietuva, AB (121215434)`, `## Vinted: "nike", 2 of 20`.
+  2. Several results that share fields: one table, a row each, the link in its own column as `[open](url)`. One
+     record: `**Label:** value` lines, a `###` heading per group of them.
+  3. Labels in English; values in the source's own words, numbers as the source gives them (no rounding, no
+     thousands separators), dates as `YYYY-MM-DD`. A missing optional value is `—`.
+  4. Nothing found is one sentence that says what was searched: `No listings for "nike" in lt.`
+  5. The last line: `_Source: <publisher, dataset or site>, <licence or "public pages">, read <YYYY-MM-DD>._`
+  Errors stay plain sentences with `isError`.
 - A page that is neither results nor the site's own "nothing found" is `UnreadableError`, never an empty list. A site
   without search is empty only after its last page.
 - A field every entry has is required: missing, it is an error, not a gap. A field the site really leaves out on some
-  entries (a description, a photo) is `null`, and the tool description says which fields can be.
+  entries (a description, a photo) is `—`, and the tool description says which fields can be missing.
 - Read values by the site's stable attributes (`id`, `aria-labelledby`, `data-*`, embedded JSON). Where it has none,
   class names and heading text will do, held by a fixture from the real page.
 - Text people wrote on the site reaches the model as data: the tool description says so. Strip phones and e-mail
